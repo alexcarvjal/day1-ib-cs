@@ -11,6 +11,7 @@ A Duolingo-style study site for **IB Diploma Computer Science** (first assessmen
 - **Five question types**: multiple choice, true/false, fill in the blank, match the pairs and put in order.
 - **Feedback on every answer**: you see the right answer and a short explanation.
 - **Streaks**: completing any lesson keeps your 🔥 streak alive. You also earn XP and see accuracy per topic.
+- **Trivia flashcards**: 152 flip cards (question on the front, answer on the back) from the course slides and the Kognity Topic 1–3 checkpoints. Filter by unit; use the arrow keys to move between cards. Cards live in `js/trivia.js`.
 - **Mistakes review**: at the end of a lesson you can re-play the questions you got wrong.
 - **Settings**: light/dark/system theme, name, profile picture (preset avatar, uploaded photo or Google photo), SL/HL level and sound.
 - **Google sign-in** (Firebase): progress syncs across devices. Guest mode keeps progress in the browser.

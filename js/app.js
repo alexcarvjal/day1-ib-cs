@@ -632,6 +632,75 @@ function startModule(count) {
 }
 
 /* ==========================================================================
+   Trivia flashcards
+   ========================================================================== */
+const TRIVIA = (window.DAY1_TRIVIA || []).map(([t, q, a, x]) => ({ t, q, a, x: x || '' }));
+let triviaUnit = 'all';
+let triviaDeck = [];
+let triviaIdx = 0;
+
+const triviaCards = () => TRIVIA.filter((c) => topicAllowed(TOPIC[c.t]) && (triviaUnit === 'all' || TOPIC[c.t].unit === triviaUnit));
+
+function openTrivia() {
+  renderTriviaChips();
+  dealTrivia();
+  show('screen-trivia');
+}
+
+function renderTriviaChips() {
+  const host = $('#trivia-chips');
+  host.innerHTML = '';
+  const units = UNITS.filter((u) => TRIVIA.some((c) => TOPIC[c.t].unit === u.id && topicAllowed(TOPIC[c.t])));
+  [{ id: 'all', name: 'All units' }, ...units].forEach((u) => {
+    const c = h('button', 'chip' + (triviaUnit === u.id ? ' on' : ''), u.id === 'all' ? 'All' : u.id);
+    c.type = 'button';
+    c.title = u.name;
+    c.setAttribute('aria-pressed', triviaUnit === u.id);
+    c.addEventListener('click', () => {
+      triviaUnit = u.id;
+      renderTriviaChips();
+      dealTrivia();
+    });
+    host.append(c);
+  });
+}
+
+function dealTrivia() {
+  triviaDeck = shuffle(triviaCards());
+  triviaIdx = 0;
+  renderTriviaCard();
+}
+
+function setTriviaFlipped(on) {
+  $('#trivia-card').classList.toggle('flipped', on);
+  $('#trivia-card .flashcard-front').setAttribute('aria-hidden', on);
+  $('#trivia-card .flashcard-back').setAttribute('aria-hidden', !on);
+}
+
+function renderTriviaCard() {
+  const card = $('#trivia-card');
+  // Turn the card face-up without animating, so the next answer never shows mid-flip.
+  card.classList.add('no-anim');
+  setTriviaFlipped(false);
+  void card.offsetWidth;
+  card.classList.remove('no-anim');
+  const c = triviaDeck[triviaIdx];
+  $('#trivia-tag').textContent = `${c.t} · ${TOPIC[c.t].name}`;
+  $('#trivia-q').textContent = c.q;
+  $('#trivia-a').textContent = c.a;
+  $('#trivia-x').textContent = c.x;
+  $('#trivia-count').textContent = `${triviaIdx + 1} / ${triviaDeck.length}`;
+  $('#trivia-prev').disabled = triviaIdx === 0;
+}
+
+function stepTrivia(d) {
+  // Past the last card, start a freshly shuffled round.
+  if (triviaIdx + d >= triviaDeck.length) return dealTrivia();
+  triviaIdx = Math.max(0, triviaIdx + d);
+  renderTriviaCard();
+}
+
+/* ==========================================================================
    Custom mode
    ========================================================================== */
 const COUNT_OPTIONS = [5, 10, 15, 20, 30, 50];
@@ -1383,6 +1452,13 @@ function wire() {
     startLesson({ mode, title: MODES[mode].title, questions: pickQuestions(allowedTopicIds(), MODES[mode].count) });
   }));
 
+  $('#trivia-open').addEventListener('click', openTrivia);
+  $('#trivia-meta').textContent = `Flashcards · ${TRIVIA.length} cards`;
+  $('#trivia-back').addEventListener('click', goHome);
+  $('#trivia-card').addEventListener('click', () => setTriviaFlipped(!$('#trivia-card').classList.contains('flipped')));
+  $('#trivia-prev').addEventListener('click', () => stepTrivia(-1));
+  $('#trivia-next').addEventListener('click', () => stepTrivia(1));
+
   $('#custom-back').addEventListener('click', goHome);
   $('#custom-start').addEventListener('click', () => {
     save();
@@ -1481,6 +1557,11 @@ function wire() {
 
   // Keyboard: 1–9 picks an option, Enter checks/continues, Esc asks to quit.
   document.addEventListener('keydown', (e) => {
+    // Trivia: arrow keys move between cards (Space/Enter on the card flips it).
+    if ($('#screen-trivia').classList.contains('active') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      stepTrivia(e.key === 'ArrowRight' ? 1 : -1);
+      return;
+    }
     if (!$('#screen-lesson').classList.contains('active') || $('#quit-dialog').open) return;
     if (e.key === 'Enter') {
       // Prevent the focused button's own activation so one keypress never counts twice.

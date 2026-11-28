@@ -667,6 +667,43 @@ dialog.sheet::backdrop { background: rgba(5, 12, 30, .55); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+/* Trivia flashcards */
+.trivia { gap: 22px; }
+.trivia-icon { font-family: 'Nunito', system-ui, sans-serif; font-weight: 900; font-size: 28px; background: linear-gradient(135deg, #e0710b, #c0397a); box-shadow: 0 4px 0 #8a2457; }
+.topic-pct.trivia-play { color: var(--text-soft); }
+.flashcard {
+  display: block; width: 100%; padding: 0; border: 0; background: none;
+  text-align: center; cursor: pointer; perspective: 1400px; border-radius: 24px;
+}
+.flashcard-inner { display: grid; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2, .75, .25, 1); }
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard.no-anim .flashcard-inner { transition: none; }
+.flashcard-face {
+  grid-area: 1 / 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  min-height: 320px; padding: 34px 28px;
+  border: 2px solid var(--border); border-bottom-width: 6px; border-radius: 24px;
+  background: var(--surface);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.flashcard-back {
+  transform: rotateY(180deg); color: #fff; border-color: #3a2d82;
+  background: linear-gradient(135deg, #1d6f82 0%, #3a5fae 50%, #5b43b0 100%);
+}
+.flashcard-tag { font-size: 13px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--text-soft); }
+.flashcard-back .flashcard-tag { color: #e4ecff; }
+.flashcard-q { font-size: 25px; font-weight: 900; line-height: 1.3; color: var(--text); max-width: 30ch; text-wrap: balance; }
+.flashcard-hint {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 99px;
+  background: var(--surface-2); color: var(--text-soft); font-size: 13px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+}
+.flashcard-a { font-size: 27px; font-weight: 900; line-height: 1.25; max-width: 26ch; text-wrap: balance; }
+.flashcard-x { font-size: 17px; font-weight: 700; line-height: 1.45; max-width: 42ch; color: #eef2ff; }
+.flashcard-x:empty { display: none; }
+.trivia-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.trivia-nav .btn { width: 100%; }
+.trivia-count { font-weight: 900; font-size: 16px; color: var(--text-soft); min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
   .modes { grid-template-columns: repeat(2, 1fr); }
@@ -695,6 +732,10 @@ dialog.sheet::backdrop { background: rgba(5, 12, 30, .55); }
   .module-card { gap: 12px; padding: 14px; }
   .module-icon { width: 46px; height: 46px; font-size: 16px; }
   .module-name { font-size: 17px; }
+  .flashcard-face { min-height: 280px; padding: 28px 20px; }
+  .flashcard-q { font-size: 21px; }
+  .flashcard-a { font-size: 23px; }
+  .trivia-nav .btn { padding: 13px 10px; }
   .lesson-top { padding: 14px 16px 4px; gap: 10px; }
   .lesson-main { padding: 20px 16px 24px; }
   .q-text { font-size: 20px; }
