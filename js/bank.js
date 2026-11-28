@@ -19,8 +19,10 @@
     { id: 'A1', name: 'Computer Fundamentals' },
     { id: 'A2', name: 'Networks' },
     { id: 'A3', name: 'Databases' },
+    { id: 'A4', name: 'Machine Learning' },
     { id: 'B1', name: 'Computational Thinking' },
     { id: 'B2', name: 'Programming' },
+    { id: 'B3', name: 'Object-Oriented Programming' },
   ];
 
   const TOPICS = [
@@ -35,10 +37,12 @@
     { id: 'A3.2', unit: 'A3', name: 'Database Design' },
     { id: 'A3.3', unit: 'A3', name: 'Database Programming' },
     { id: 'A3.4', unit: 'A3', name: 'Alternative Databases and Data Warehouses', hl: true },
+    { id: 'A4.1', unit: 'A4', name: 'Machine Learning Fundamentals' },
     { id: 'B1.1', unit: 'B1', name: 'Approaches to Computational Thinking' },
     { id: 'B2.1', unit: 'B2', name: 'Programming Fundamentals' },
     { id: 'B2.2', unit: 'B2', name: 'Data Structures' },
     { id: 'B2.4', unit: 'B2', name: 'Programming Algorithms' },
+    { id: 'B3.1', unit: 'B3', name: 'Fundamentals of OOP for a Single Class' },
   ];
 
   const byId = Object.fromEntries(TOPICS.map((t) => [t.id, t]));

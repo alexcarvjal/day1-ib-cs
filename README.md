@@ -17,15 +17,17 @@ A Duolingo-style study site for **IB Diploma Computer Science** (first assessmen
 
 ## Question bank
 
-586 questions across 15 topics, organised to match the course slides:
+626 questions across 17 topics, organised to match the course slides:
 
 | Unit | Topics |
 | --- | --- |
 | A1 Computer Fundamentals | A1.1 Hardware · A1.2 Data Representation · A1.3 Operating Systems · A1.4 Translation |
 | A2 Networks | A2.1 Fundamentals · A2.2 Architecture · A2.3 Data Transmission |
 | A3 Databases | A3.1 Fundamentals · A3.2 Design · A3.3 Programming · A3.4 Alternative Databases (HL) |
+| A4 Machine Learning | A4.1 Machine Learning Fundamentals |
 | B1 Computational Thinking | B1.1 Approaches to Computational Thinking |
 | B2 Programming | B2.1 Fundamentals · B2.2 Data Structures · B2.4 Algorithms |
+| B3 Object-Oriented Programming | B3.1 Fundamentals of OOP for a Single Class |
 
 Questions live in `js/questions/*.js`. Add more with the helpers documented at the top of `js/bank.js`.
 
@@ -37,6 +39,7 @@ Extra modules are practice sets kept separate from the main bank: they never app
 | --- | --- | --- |
 | Data Representation (Topic 1, based on the Kognity checkpoints) | Number systems · Text, sound and images · Data storage and compression | 47 |
 | Data Transmission (Topic 2, based on the Kognity checkpoints) | Transmission methods and USB · Encryption · Error detection | 34 |
+| Hardware (Topic 3, based on the Kognity checkpoints) | Routers and addresses · Storage · Input devices · CPU performance | 33 |
 
 This module adds a **typed-answer** question type for conversions and file-size calculations. Answers ignore spaces and commas, and calculations accept a small rounding margin. Module files live in `js/modules/`; register a new one with `addModule()` from `js/bank.js`.
 

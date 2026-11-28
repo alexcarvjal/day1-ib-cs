@@ -375,6 +375,9 @@
     mc('A1.3.5', 'When two processes compete for the same resource, the OS uses ___ to ensure only one accesses it at a time.',
       ['mutual exclusion', 'polling', 'spooling', 'defragmentation'],
       'Mutual exclusion prevents resource contention from corrupting data.'),
+    mc('A1.3.5', 'What is resource contention?',
+      ['When several tasks compete for the same resource at the same time', 'When the CPU has no tasks to run', 'When a file is compressed', 'When two computers share an IP address'],
+      'The OS resolves contention through resource allocation, for example by giving each task CPU time in turn.'),
 
     tf('A1.3.1', 'The operating system acts as an intermediary between the user and the computer hardware.', true,
       'Users and applications interact with hardware through the OS.'),
